@@ -23,7 +23,7 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          curl -fL --retry 8 --retry-delay 3 --retry-all-errors --connect-timeout 20 -A "Mozilla/5.0" -o /tmp/site.zip "https://aka.doubaocdn.com/s/IRWPDVzgyY" > /tmp/curl.log 2>&1
+          curl -fL --retry 8 --retry-delay 3 --retry-all-errors --connect-timeout 20 -A "Mozilla/5.0" -o /tmp/site.zip "https://aka.doubaocdn.com/s/eLZ4JmIytw" > /tmp/curl.log 2>&1
           code=$?
           echo "curl_exit=$code" >> /tmp/curl.log
           ls -lh /tmp/site.zip >> /tmp/curl.log 2>&1
@@ -51,7 +51,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy 生日小程序托管2 v5" || echo "no changes"
+          git commit -m "Deploy 生日小程序托管2 v6" || echo "no changes"
           git push
       - name: Report failure
         if: failure()

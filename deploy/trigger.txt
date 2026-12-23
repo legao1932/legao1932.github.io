@@ -1,1 +1,1 @@
-deploy v5 2026-12-23 — fullscreen scene1 + castle update fix + rebuilt v5 zip
+deploy v6 2026-12-23 — CDN image URLs, apple beside gift, fix old cache
