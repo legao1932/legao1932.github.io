@@ -1,0 +1,32 @@
+name: Deploy Birthday Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'deploy/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and unpack site bundle
+        run: |
+          curl -fL --retry 3 -o /tmp/site.zip "https://aka.doubaocdn.com/s/7CWkBMn2jU"
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q -o /tmp/site.zip -d /tmp/site
+          ls -lh /tmp/site
+      - name: Sync site files to main
+        run: |
+          rm -rf assets-pack index.html
+          cp -r /tmp/site/* .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy 生日小程序托管2" || echo "no changes"
+          git push
